@@ -25,13 +25,15 @@ modes = [ctl.MODE_MED, ctl.MODE_WASTE, ctl.MODE_OFF, ctl.MODE_OFF, ctl.MODE_OFF]
 reservoires = [(Pin(s_low, Pin.IN), Pin(s_high, Pin.IN), Pin(m, Pin.OUT), mode)
             for ((s_low, s_high, m), mode) in zip(pins, modes)]
 
-wlan, gateway_ip = wifi_connect()
-conn = server_connect(gateway_ip)
+blink()
+
+# wlan, gateway_ip = wifi_connect()
+# conn = server_connect(gateway_ip)
 
 
-while True: 
-    ctl.update(reservoires, res_status_callback)
-    server_connected = receive_commands(conn, server_commands)
-    if not server_connected:
-        conn = server_reconnect(wlan, gateaway_ip) 
+# while True: 
+#     ctl.update(reservoires, res_status_callback)
+#     server_connected = receive_commands(conn, server_commands)
+#     if not server_connected:
+#        conn = server_reconnect(wlan, gateaway_ip) 
 

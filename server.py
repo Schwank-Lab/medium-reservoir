@@ -1,6 +1,7 @@
 import socket
 import threading
 import logging
+import time 
 
 from pico.config import PORT
 
@@ -24,7 +25,7 @@ class ResServer:
 
     def _connect(self):
         logger.info('ResServer: listening for incoming connection.')
-        self._conn, (addr, port) = self._sock.accept()
+       	self._conn, (addr, port) = self._sock.accept()
         logger.info(f'ResServer: Got connection from {addr}:{port}')
 
 
@@ -53,9 +54,16 @@ if __name__ == '__main__':
 
     srv = ResServer()
     srv.connect()
+    while not srv.is_connected():
+        print('Waiting for the client to connect...')
+        time.sleep(5)
     while True:
-        a = input("Type a command to send or type 'x' to exit: ")
-        if a == 'x':
+        a = input("Type a command to send or type 'x' to exit:\n")
+        if a == 'drain':
+            srv.send_cmd(a)
+        elif a == 'x':
             srv.disconnect()
             break
-        srv.send_cmd(a)
+        else:
+            print(f'unknown command "{a}".') 
+        

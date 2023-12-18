@@ -1,6 +1,6 @@
 import utime
 from machine import Pin
-from wireless_client import wifi_connect, receive_commands, server_connect, server_disconnect, server_reconnect
+from wireless_client import Client
 
 import medium_controller as ctl
 
@@ -20,20 +20,28 @@ def server_commands(msg):
 
 pins = [(6, 7, 0), (8, 9, 1), (10, 11, 2), (13, 12, 3), (15, 14, 4)]
 
-modes = [ctl.MODE_MED, ctl.MODE_WASTE, ctl.MODE_OFF, ctl.MODE_OFF, ctl.MODE_OFF]
+modes = [ctl.MODE_MED, ctl.MODE_WASTE, ctl.MODE_MED, ctl.MODE_OFF, ctl.MODE_ON]
 
 reservoires = [(Pin(s_low, Pin.IN), Pin(s_high, Pin.IN), Pin(m, Pin.OUT), mode)
             for ((s_low, s_high, m), mode) in zip(pins, modes)]
 
-blink()
+# blink()
 
-# wlan, gateway_ip = wifi_connect()
-# conn = server_connect(gateway_ip)
+def test_motors():
+    for s_low, s_high, m, mode in reservoires:
+        m.value(1)
 
+# while True:
+#    test_motors()
+#     utime.sleep(3)
 
-# while True: 
-#     ctl.update(reservoires, res_status_callback)
+# client = Client(callback=server_commands)
+while True: 
+    ctl.update(reservoires, res_status_callback)
+    utime.sleep(0.5)
+    # client.cycle()
 #     server_connected = receive_commands(conn, server_commands)
 #     if not server_connected:
 #        conn = server_reconnect(wlan, gateaway_ip) 
+
 

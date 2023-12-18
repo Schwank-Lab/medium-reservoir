@@ -1,6 +1,7 @@
 MODE_WASTE = 0
 MODE_MED = 1
-MODE_OFF = 0
+MODE_OFF = 2
+MODE_ON = 3
 
 SENSOR_ON = 0
 SENSOR_OFF = 1
@@ -17,11 +18,15 @@ def update(reservoirs, callback):
     for res_id, (sensor_low, sensor_high, motor, mode) in enumerate(reservoirs):
         motor_val = MOTOR_OFF 
         res_status = STATUS_OK
-        if mode == MODE_MED: 
+        if mode == MODE_ON:
+            res_status, motor_val = STATUS_OK, MOTOR_ON
+        elif mode == MODE_MED: 
             res_status, motor_val = update_medium(sensor_low, sensor_high, motor)
         elif mode == MODE_WASTE: 
             res_status, motor_val = update_waste(sensor_low, sensor_high, motor)
-        elif res_status != STATUS_OK:
+        else:
+            continue
+        if res_status != STATUS_OK:
             callback(res_id, res_status)
         motor.value(motor_val)
 
@@ -40,6 +45,10 @@ def update_waste(sensor_low, sensor_high, motor):
         return STATUS_FULL, MOTOR_ON
     else:
         return STATUS_OK, MOTOR_OFF
+
+def stapp_all(reservoirs):
+    for _, _, m, _ in reservoirs:
+        m.value(MOTOR_OFF)
 
 def drain(reservoirs): 
     print('Draining reservoirs')

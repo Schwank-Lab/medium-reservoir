@@ -36,8 +36,9 @@ def test_motors():
 #     utime.sleep(3)
 
 # client = Client(callback=server_commands)
-while True: 
-    ctl.update(reservoires, res_status_callback)
+while True:
+    t_sec = utime.ticks_ms() / 1000
+    ctl.update(reservoires, res_status_callback, t_sec)
     utime.sleep(0.5)
     # client.cycle()
 #     server_connected = receive_commands(conn, server_commands)

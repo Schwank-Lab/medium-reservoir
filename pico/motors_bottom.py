@@ -17,23 +17,25 @@ def res_status_callback(res_id, res_status):
 def server_commands(msg): 
     print('Received message from server:', msg)
 
-pins = [(-1, -1, 4), # LB
-        (-1, -1, 3), # Waste
-        (-1, -1, 2), # Arabinose
-        (-1, -1, 1), # Bleach
-        (-1, -1, 0) # Water
+pins = [(13, 14, 4), # Waste
+        (-1, -1, 3), # Bleach
+        (-1, -1, 2), # Water
+        (-1, -1, 1), # Ara
+        (-1, -1, 0) # LB
         ]
 
-modes = [ctl.MODE_ON, # LB
-         ctl.MODE_ON, # Waste
-         ctl.MODE_ON, # Arabinose
+modes = [ctl.MODE_WASTE, # Waste
          ctl.MODE_DRAIN, # Bleach
-         ctl.MODE_DRAIN # Water
+         ctl.MODE_DRAIN, # Water
+         ctl.MODE_ON, # Ara
+         ctl.MODE_ON # LB
          ] 
 
-reservoires = [(None, None, Pin(m, Pin.OUT), mode)
-            for ((_, _, m), mode) in zip(pins, modes)]
-
+reservoires = [(Pin(s_low, Pin.IN), Pin(s_high, Pin.IN), Pin(m, Pin.OUT), mode)
+               if s_low != -1 and s_high != -1
+               else (None, None, Pin(m, Pin.OUT), mode)
+               for ((s_low, s_high, m), mode) in zip(pins, modes)]
+               
 def test_motors():
     for s_low, s_high, m, mode in reservoires:
         m.value(1)
@@ -45,6 +47,8 @@ while True:
     t_sec = utime.ticks_ms() / 1000
     ctl.update(reservoires, res_status_callback, t_sec)
     utime.sleep(0.5)
+
+
 
 
 

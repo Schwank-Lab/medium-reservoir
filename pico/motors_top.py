@@ -14,9 +14,6 @@ def blink():
 def res_status_callback(res_id, res_status):
     print('Reservoir', res_id, 'is', res_status)
 
-def server_commands(msg): 
-    print('Received message from server:', msg)
-
 # sensor bottom, sensor top, motor id
 pins = [(14, 15, 0), # LB 
         (12, 13, 3), # Bleach

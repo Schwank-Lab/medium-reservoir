@@ -1,6 +1,5 @@
 import utime
 from machine import Pin
-from wireless_client import Client
 
 import medium_controller as ctl
 
@@ -14,9 +13,6 @@ def blink():
 
 def res_status_callback(res_id, res_status):
     print('Reservoir', res_id, 'is', res_status)
-
-def server_commands(msg): 
-    print('Received message from server:', msg)
 
 pins = [(6, 7, 0), (8, 9, 1), (10, 11, 2), (13, 12, 3), (15, 14, 4)]
 
@@ -35,14 +31,9 @@ def test_motors():
 #    test_motors()
 #     utime.sleep(3)
 
-# client = Client(callback=server_commands)
 while True:
     t_sec = utime.ticks_ms() / 1000
     ctl.update(reservoires, res_status_callback, t_sec)
     utime.sleep(0.5)
-    # client.cycle()
-#     server_connected = receive_commands(conn, server_commands)
-#     if not server_connected:
-#        conn = server_reconnect(wlan, gateaway_ip) 
 
 

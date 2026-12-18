@@ -14,9 +14,6 @@ def blink():
 def res_status_callback(res_id, res_status):
     print('Reservoir', res_id, 'is', res_status)
 
-def server_commands(msg): 
-    print('Received message from server:', msg)
-
 pins = [(13, 14, 4), # Waste
         (-1, -1, 3), # Bleach
         (-1, -1, 2), # Water
